@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-pt">
 <head>
     <meta charset="UTF-8">
@@ -98,9 +98,8 @@
             backdrop-filter: blur(10px); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .btn-glass:hover { transform: translateY(-3px); filter: brightness(1.2); }
+        .btn-glass:hover { transform: translateY(-3px); filter: brightness(1.2); box-shadow: 0 0 20px rgba(161, 0, 255, 0.4); }
 
-        /* Cores específicas dos botões */
         .yt { background: rgba(255, 0, 0, 0.25); border-color: rgba(255, 0, 0, 0.4); }
         .ig { background: rgba(225, 48, 108, 0.25); border-color: rgba(225, 48, 108, 0.4); }
         .wa { background: rgba(37, 211, 102, 0.25); border-color: rgba(37, 211, 102, 0.4); }
@@ -157,9 +156,7 @@
         <div class="status">Final Form • 100% Power</div>
 
         <div class="links-grid">
-            <a href="https://youtube.com/@unitv-recarga?si=39zpZw0w1bJbl6Wr" class="btn-glass yt" target="_blank">
-                <i class="fa-brands fa-youtube"></i> YouTube UniTV
-            </a>
+            <!-- Botão YouTube UniTV Removido -->
 
             <a href="https://www.youtube.com/@jbpaiva2025" class="btn-glass yt" target="_blank">
                 <i class="fa-brands fa-youtube"></i> Canal Pessoal
@@ -205,6 +202,7 @@
         }
 
         function toggleMusic() {
+            if (!player || typeof player.playVideo !== 'function') return;
             var icon = document.getElementById('music-icon');
             if (!isPlaying) {
                 player.playVideo();
@@ -219,4 +217,3 @@
     </script>
 </body>
 </html>
-    
