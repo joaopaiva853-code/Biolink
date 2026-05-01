@@ -1,219 +1,244 @@
 <!DOCTYPE html>
-<html lang="pt-pt">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bio Glass Premium - @João Batista</title>
+    <title>Linktree Music - João Batista</title>
     
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Ícones das Redes Sociais (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
-        :root {
-            --primary-purple: #a100ff;
-            --yt-red: #FF0000;
-            --wa-green: #25D366;
-            --bg-dark: #080010;
-            --glass-border: rgba(255, 255, 255, 0.15);
-            --glass-blur: blur(30px);
-            --ml-yellow: #FFF159;
-            --ml-blue: #3483FA;
-            --ml-text: #333333;
-        }
-
         body {
-            font-family: 'Inter', sans-serif;
             margin: 0;
+            padding: 20px 20px 120px 20px;
+            font-family: 'Segoe UI', Roboto, sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            background: radial-gradient(circle at center, #1a0033 0%, var(--bg-dark) 100%);
+            background-color: #0d0500;
+            overflow-x: hidden;
             color: white;
-            padding-bottom: 120px;
-            overflow: hidden;
-            position: relative;
         }
 
-        /* --- EFEITOS VISUAIS --- */
-        .mirror-floor {
+        /* Fundo dinâmico estilo Matrix */
+        #matrix-ki-canvas {
             position: fixed;
-            bottom: 0; width: 100%; height: 35vh;
-            background: linear-gradient(to top, rgba(161, 0, 255, 0.12), transparent);
-            pointer-events: none; z-index: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
         }
 
-        .ki-aura {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1; pointer-events: none;
-        }
-
-        .ki-particle {
-            position: absolute; bottom: -20px; background: var(--primary-purple);
-            border-radius: 50%; filter: blur(8px); animation: rise 10s infinite ease-out; opacity: 0;
-        }
-
-        @keyframes rise {
-            0% { transform: translateY(0) scale(1); opacity: 0; }
-            30% { opacity: 0.6; }
-            100% { transform: translateY(-110vh) scale(2); opacity: 0; }
-        }
-
-        /* --- PLAYER --- */
+        /* Botão de Controle de Música */
         #music-control {
-            position: fixed; top: 20px; right: 20px; width: 46px; height: 46px;
-            background: rgba(255, 255, 255, 0.05); backdrop-filter: var(--glass-blur);
-            border: 1px solid var(--glass-border); border-radius: 14px; color: white;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; z-index: 1000; transition: 0.4s ease;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 204, 0, 0.2);
+            border: 1px solid #ffcc00;
+            color: #ffcc00;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
         }
 
-        #music-control:hover { background: var(--primary-purple); transform: scale(1.1); }
-        #youtube-player { position: absolute; width: 0; height: 0; opacity: 0; }
-
-        /* --- CARD PRINCIPAL --- */
-        .glass-card {
-            text-align: center; width: 86%; max-width: 380px;
-            background: rgba(255, 255, 255, 0.03); backdrop-filter: var(--glass-blur);
-            padding: 40px 25px; border-radius: 40px; border: 1px solid var(--glass-border);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); z-index: 2;
+        #music-control:hover {
+            background: rgba(255, 204, 0, 0.5);
+            transform: scale(1.1);
         }
 
-        .avatar {
-            width: 110px; height: 110px; border-radius: 50%; object-fit: cover;
-            border: 2px solid rgba(255, 255, 255, 0.8); box-shadow: 0 0 25px var(--primary-purple);
-            margin-bottom: 20px;
+        /* Player YouTube Oculto */
+        #youtube-player { display: none; }
+
+        /* Cabeçalho */
+        .header-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+            margin-top: 40px;
+            width: 100%;
         }
 
-        h1 { font-size: 1.6rem; font-weight: 900; margin: 0; letter-spacing: -0.5px; }
-        .status { font-size: 0.7rem; color: var(--primary-purple); text-transform: uppercase; font-weight: 800; letter-spacing: 3px; margin: 10px 0 30px; }
-
-        .links-grid { display: flex; flex-direction: column; gap: 14px; }
-
-        .btn-glass {
-            text-decoration: none; padding: 16px; border-radius: 20px; font-weight: 700;
-            font-size: 0.9rem; display: flex; align-items: center; justify-content: center;
-            color: white; border: 1px solid rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        .profile-pic {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #ffcc00;
+            box-shadow: 0 0 25px rgba(255, 204, 0, 0.5);
         }
 
-        .btn-glass:hover { transform: translateY(-3px); filter: brightness(1.2); box-shadow: 0 0 20px rgba(161, 0, 255, 0.4); }
+        .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
 
-        .yt { background: rgba(255, 0, 0, 0.25); border-color: rgba(255, 0, 0, 0.4); }
-        .ig { background: rgba(225, 48, 108, 0.25); border-color: rgba(225, 48, 108, 0.4); }
-        .wa { background: rgba(37, 211, 102, 0.25); border-color: rgba(37, 211, 102, 0.4); }
-
-        .btn-glass i { font-size: 1.2rem; margin-right: 12px; }
-
-        /* --- ANÚNCIO MERCADO LIVRE --- */
-        .ml-ads-container {
-            position: fixed; bottom: 20px; width: 92%; max-width: 450px; height: 60px;
-            background: var(--ml-yellow); border-radius: 18px; display: flex;
-            align-items: center; overflow: hidden; z-index: 999;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255,255,255,0.4);
-            border: 2px solid #EFE04A;
+        h1 {
+            font-size: 1.6rem;
+            color: #ffcc00;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin: 0;
         }
 
-        .ml-logo-box {
-            background: white; height: 100%; padding: 0 18px; display: flex;
-            align-items: center; justify-content: center; border-right: 1px solid rgba(0,0,0,0.05);
+        /* Estilo Base dos Botões de Links */
+        .links-container { width: 100%; max-width: 400px; }
+
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+            transition: 0.4s;
+            backdrop-filter: blur(8px);
         }
-        
-        .ml-logo-box i { color: var(--ml-blue); font-size: 26px; }
 
-        .ml-marquee { flex: 1; overflow: hidden; position: relative; }
-        .ml-marquee-content { display: flex; white-space: nowrap; animation: scroll-ml 12s linear infinite; }
-        .ml-text { color: var(--ml-text); font-size: 12px; font-weight: 700; padding: 0 50px; text-transform: uppercase; letter-spacing: 0.3px; display: flex; align-items: center; }
-        .ml-highlight { background: var(--ml-blue); color: white; padding: 5px 12px; border-radius: 8px; margin-left: 12px; font-size: 10px; box-shadow: 0 4px 8px rgba(52, 131, 250, 0.3); }
+        /* Cores Individuais das Redes Sociais */
+        .btn-youtube { background: rgba(255, 0, 0, 0.85); }
+        .btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .btn-whatsapp { background: rgba(37, 211, 102, 0.85); }
 
-        @keyframes scroll-ml { 0% { transform: translateX(100%); } 100% { transform: translateX(-150%); } }
-
-        @media (max-width: 480px) {
-            .glass-card { width: 88%; padding: 35px 20px; }
-            .ml-ads-container { width: 94%; height: 55px; bottom: 15px; border-radius: 15px; }
-            .ml-text { font-size: 11px; padding: 0 30px; }
-            .ml-logo-box i { font-size: 20px; }
+        /* Efeito ao passar o mouse */
+        .link-button:hover {
+            transform: scale(1.03);
+            background: #ffcc00 !important;
+            color: #000;
         }
+
+        /* Banner de Ofertas */
+        .footer-ads {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 450px;
+            background: linear-gradient(135deg, #fff159 0%, #ffdb00 100%);
+            padding: 12px 20px;
+            border-radius: 20px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .ads-content { display: flex; align-items: center; text-decoration: none; color: #333; width: 100%; }
+        #carousel-text { font-size: 0.95rem; font-weight: 700; flex-grow: 1; margin: 0 10px; }
     </style>
 </head>
 <body>
 
-    <div class="mirror-floor"></div>
+    <canvas id="matrix-ki-canvas"></canvas>
 
-    <div class="ki-aura">
-        <div class="ki-particle" style="left: 10%; width: 10px; height: 10px; animation-delay: 0s;"></div>
-        <div class="ki-particle" style="left: 45%; width: 15px; height: 15px; animation-delay: 2s;"></div>
-        <div class="ki-particle" style="left: 80%; width: 12px; height: 12px; animation-delay: 4s;"></div>
+    <div id="music-control" onclick="toggleMusic()">
+        <i id="music-icon" class="fas fa-play"></i>
     </div>
 
-    <div id="music-control" onclick="toggleMusic()"><i id="music-icon" class="fa-solid fa-play"></i></div>
     <div id="youtube-player"></div>
 
-    <div class="glass-card">
-        <img src="https://i.im.ge/QMTyCoh/file_000000004360720e90fa94d174f7934a.png" alt="Logo" class="avatar">
-        <h1>@João Batista</h1>
-        <div class="status">Final Form • 100% Power</div>
-
-        <div class="links-grid">
-            <!-- Botão YouTube UniTV Removido -->
-
-            <a href="https://www.youtube.com/@jbpaiva2025" class="btn-glass yt" target="_blank">
-                <i class="fa-brands fa-youtube"></i> Canal Pessoal
-            </a>
-
-            <a href="https://www.instagram.com/jbpaiva2025?igsh=MmR4bnp2eXhnZnlo" class="btn-glass ig" target="_blank">
-                <i class="fa-brands fa-instagram"></i> Instagram
-            </a>
-
-            <a href="https://api.whatsapp.com/send?phone=5596991287196" class="btn-glass wa" target="_blank">
-                <i class="fa-brands fa-whatsapp"></i> WhatsApp
-            </a>
+    <div class="header-container">
+        <div class="profile-pic">
+            <img src="https://i.im.ge/QMTb2KC/Screenshot_20260427_223513_ChatGPT.png" alt="João Batista">
         </div>
+        <h1>@João Batista</h1>
     </div>
 
-    <div class="ml-ads-container">
-        <a href="https://meli.la/1v7UQif" style="text-decoration:none; display:flex; width:100%; height:100%; align-items:center;" target="_blank">
-            <div class="ml-logo-box"><i class="fa-solid fa-handshake"></i></div>
-            <div class="ml-marquee">
-                <div class="ml-marquee-content">
-                    <div class="ml-text">Estratégias de Mercado <span class="ml-highlight">Ver Agora</span></div>
-                    <div class="ml-text">Ofertas Imperdíveis no Mercado Livre <span class="ml-highlight">Confira</span></div>
-                </div>
-            </div>
+    <div class="links-container">
+        <!-- YouTube -->
+        <a href="https://youtube.com/@jbpaiva2025?si=ZfKt6DDsZTZyWjBV" class="link-button btn-youtube" target="_blank">
+            <i class="fab fa-youtube" style="margin-right:12px"></i> YouTube
+        </a>
+        
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/jbpaiva2025?igsh=MmR4bnp2eXhnZnlo" class="link-button btn-instagram" target="_blank">
+            <i class="fab fa-instagram" style="margin-right:12px"></i> Instagram
+        </a>
+        
+        <!-- WHATSAPP ATUALIZADO ABAIXO -->
+        <a href="https://api.whatsapp.com/send?phone=5596991287196" class="link-button btn-whatsapp" target="_blank">
+            <i class="fab fa-whatsapp" style="margin-right:12px"></i> WhatsApp
+        </a>
+    </div>
+
+    <div class="footer-ads">
+        <a href="https://meli.la/1zTmyGZ" class="ads-content" target="_blank">
+            <span id="carousel-text">🔥 Ofertas Imperdíveis!</span>
+            <div style="background:#3483fa; color:white; padding:5px 12px; border-radius:50px; font-size:0.75rem;">VER</div>
         </a>
     </div>
 
     <script>
+        /* --- LÓGICA DA MÚSICA --- */
+        var player;
+        var isPlaying = false;
+
         var tag = document.createElement('script');
         tag.src = "https://www.youtube.com/iframe_api";
         var firstScriptTag = document.getElementsByTagName('script')[0];
         firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
-        var player;
-        var isPlaying = false;
-
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('youtube-player', {
-                height: '0', width: '0',
-                playerVars: { 'listType': 'playlist', 'list': 'PLRBp0Fe2Gpgn8Y9qI-p0aTxVtw8onBSFj', 'loop': 1 },
-                events: { 'onReady': function() {} }
+                height: '0',
+                width: '0',
+                videoId: '92e64vZwfvE', 
+                events: { 'onReady': onPlayerReady }
             });
         }
 
+        function onPlayerReady(event) { }
+
         function toggleMusic() {
-            if (!player || typeof player.playVideo !== 'function') return;
-            var icon = document.getElementById('music-icon');
+            const icon = document.getElementById('music-icon');
             if (!isPlaying) {
                 player.playVideo();
-                icon.classList.replace('fa-play', 'fa-pause');
+                icon.classList.remove('fa-play');
+                icon.classList.add('fa-pause');
                 isPlaying = true;
             } else {
                 player.pauseVideo();
-                icon.classList.replace('fa-pause', 'fa-play');
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-play');
                 isPlaying = false;
             }
         }
+
+        /* --- LÓGICA DO EFEITO MATRIX --- */
+        const canvas = document.getElementById('matrix-ki-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const chars = "Z⚡🔥✨🐉"; 
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(13, 5, 0, 0.1)"; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ffcc00"; 
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 35);
     </script>
 </body>
 </html>
