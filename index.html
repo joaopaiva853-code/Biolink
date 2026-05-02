@@ -3,43 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Linktree Music - João Batista</title>
+    <title>Linktree Cyber - João Batista</title>
     
-    <!-- Ícones das Redes Sociais (Font Awesome) -->
+    <!-- Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
+        :root {
+            --cyber-blue: #00d2ff;
+            --cyber-dark: #00050a;
+            --accent-glow: rgba(0, 210, 255, 0.5);
+        }
+
         body {
             margin: 0;
-            padding: 20px 20px 120px 20px;
+            padding: 20px 20px 140px 20px;
             font-family: 'Segoe UI', Roboto, sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
-            background-color: #0d0500;
+            background-color: var(--cyber-dark);
             overflow-x: hidden;
             color: white;
         }
 
-        /* Fundo dinâmico estilo Matrix */
-        #matrix-ki-canvas {
+        /* --- NOVO: Fundo de Partículas Onduladas --- */
+        #cyber-canvas {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             z-index: -1;
+            background: radial-gradient(circle at center, #001a2e 0%, #00050a 100%);
         }
 
-        /* Botão de Controle de Música */
+        /* --- Botão de Música --- */
         #music-control {
             position: fixed;
             top: 20px;
             right: 20px;
             z-index: 1000;
-            background: rgba(255, 204, 0, 0.2);
-            border: 1px solid #ffcc00;
-            color: #ffcc00;
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid var(--cyber-blue);
+            color: var(--cyber-blue);
             width: 45px;
             height: 45px;
             border-radius: 50%;
@@ -48,18 +55,13 @@
             justify-content: center;
             cursor: pointer;
             backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px var(--accent-glow);
             transition: 0.3s;
         }
 
-        #music-control:hover {
-            background: rgba(255, 204, 0, 0.5);
-            transform: scale(1.1);
-        }
-
-        /* Player YouTube Oculto */
         #youtube-player { display: none; }
 
-        /* Cabeçalho */
+        /* --- Perfil --- */
         .header-container {
             display: flex;
             flex-direction: column;
@@ -71,24 +73,25 @@
         }
 
         .profile-pic {
-            width: 110px;
-            height: 110px;
+            width: 115px;
+            height: 115px;
             border-radius: 50%;
             overflow: hidden;
-            border: 4px solid #ffcc00;
-            box-shadow: 0 0 25px rgba(255, 204, 0, 0.5);
+            border: 3px solid var(--cyber-blue);
+            box-shadow: 0 0 30px var(--accent-glow);
         }
 
         .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
 
         h1 {
             font-size: 1.6rem;
-            color: #ffcc00;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            color: var(--cyber-blue);
+            text-shadow: 0 0 10px var(--accent-glow);
             margin: 0;
+            letter-spacing: 1px;
         }
 
-        /* Estilo Base dos Botões de Links */
+        /* --- Botões de Links --- */
         .links-container { width: 100%; max-width: 400px; }
 
         .link-button {
@@ -99,49 +102,73 @@
             text-decoration: none;
             padding: 18px;
             margin-bottom: 15px;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
             font-weight: 600;
             transition: 0.4s;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
         }
 
-        /* Cores Individuais das Redes Sociais */
-        .btn-youtube { background: rgba(255, 0, 0, 0.85); }
-        .btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
-        .btn-whatsapp { background: rgba(37, 211, 102, 0.85); }
+        .btn-youtube { background: rgba(255, 0, 0, 0.6); }
+        .btn-instagram { background: linear-gradient(45deg, rgba(240,148,51,0.6), rgba(188,24,136,0.6)); }
+        .btn-whatsapp { background: rgba(37, 211, 102, 0.6); }
 
-        /* Efeito ao passar o mouse */
         .link-button:hover {
-            transform: scale(1.03);
-            background: #ffcc00 !important;
+            transform: translateY(-3px);
+            background: var(--cyber-blue) !important;
             color: #000;
+            box-shadow: 0 0 20px var(--cyber-blue);
         }
 
-        /* Banner de Ofertas */
+        /* --- Anúncio Flutuante Moderno --- */
         .footer-ads {
             position: fixed;
-            bottom: 15px;
+            bottom: 25px;
             left: 50%;
             transform: translateX(-50%);
             width: 90%;
-            max-width: 450px;
-            background: linear-gradient(135deg, #fff159 0%, #ffdb00 100%);
-            padding: 12px 20px;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            padding: 8px;
             border-radius: 20px;
             z-index: 100;
-            display: flex;
-            align-items: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            animation: float 4s ease-in-out infinite;
         }
 
-        .ads-content { display: flex; align-items: center; text-decoration: none; color: #333; width: 100%; }
-        #carousel-text { font-size: 0.95rem; font-weight: 700; flex-grow: 1; margin: 0 10px; }
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, 0px); }
+            50% { transform: translate(-50%, -10px); }
+        }
+
+        .ads-content { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between;
+            background: linear-gradient(90deg, #fff159, #ffdb00);
+            padding: 12px 18px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #111;
+        }
+
+        .ads-btn {
+            background: #0056b3;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
 
-    <canvas id="matrix-ki-canvas"></canvas>
+    <!-- Fundo de Partículas Digital -->
+    <canvas id="cyber-canvas"></canvas>
 
     <div id="music-control" onclick="toggleMusic()">
         <i id="music-icon" class="fas fa-play"></i>
@@ -153,21 +180,16 @@
         <div class="profile-pic">
             <img src="https://i.im.ge/QMTb2KC/Screenshot_20260427_223513_ChatGPT.png" alt="João Batista">
         </div>
-        <h1>@João Batista</h1>
+        <h1>JOÃO BATISTA</h1>
     </div>
 
     <div class="links-container">
-        <!-- YouTube -->
         <a href="https://youtube.com/@jbpaiva2025?si=ZfKt6DDsZTZyWjBV" class="link-button btn-youtube" target="_blank">
             <i class="fab fa-youtube" style="margin-right:12px"></i> YouTube
         </a>
-        
-        <!-- Instagram -->
         <a href="https://www.instagram.com/jbpaiva2025?igsh=MmR4bnp2eXhnZnlo" class="link-button btn-instagram" target="_blank">
             <i class="fab fa-instagram" style="margin-right:12px"></i> Instagram
         </a>
-        
-        <!-- WHATSAPP ATUALIZADO ABAIXO -->
         <a href="https://api.whatsapp.com/send?phone=5596991287196" class="link-button btn-whatsapp" target="_blank">
             <i class="fab fa-whatsapp" style="margin-right:12px"></i> WhatsApp
         </a>
@@ -175,16 +197,94 @@
 
     <div class="footer-ads">
         <a href="https://meli.la/1zTmyGZ" class="ads-content" target="_blank">
-            <span id="carousel-text">🔥 Ofertas Imperdíveis!</span>
-            <div style="background:#3483fa; color:white; padding:5px 12px; border-radius:50px; font-size:0.75rem;">VER</div>
+            <div style="display: flex; align-items: center;">
+                <i class="fas fa-bolt" style="margin-right: 8px; color: #0056b3;"></i>
+                <span style="font-weight: 800; font-size: 0.85rem;">OFERTAS TECH</span>
+            </div>
+            <div class="ads-btn">ABRIR</div>
         </a>
     </div>
 
     <script>
-        /* --- LÓGICA DA MÚSICA --- */
+        /* --- ANIMAÇÃO DE PARTÍCULAS ONDULADAS --- */
+        const canvas = document.getElementById('cyber-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.baseX = this.x;
+                this.baseY = this.y;
+                this.density = (Math.random() * 30) + 1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(0, 210, 255, 0.7)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.closePath();
+                ctx.fill();
+            }
+            update() {
+                // Movimento ondulado abstrato
+                let time = Date.now() * 0.001;
+                this.x += this.speedX + Math.sin(time + this.density) * 0.5;
+                this.y += this.speedY + Math.cos(time + this.density) * 0.5;
+
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+        }
+
+        function createParticles() {
+            particles = [];
+            const numberOfParticles = (canvas.width * canvas.height) / 8000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                // Conectar partículas próximas com linhas sutis
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 100) {
+                        ctx.strokeStyle = `rgba(0, 210, 255, ${1 - distance/100})`;
+                        ctx.lineWidth = 0.2;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                        ctx.closePath();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => { initCanvas(); createParticles(); });
+        initCanvas(); createParticles(); animate();
+
+        /* --- LÓGICA DA MÚSICA (YOUTUBE API) --- */
         var player;
         var isPlaying = false;
-
         var tag = document.createElement('script');
         tag.src = "https://www.youtube.com/iframe_api";
         var firstScriptTag = document.getElementsByTagName('script')[0];
@@ -192,53 +292,23 @@
 
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('youtube-player', {
-                height: '0',
-                width: '0',
-                videoId: '92e64vZwfvE', 
+                height: '0', width: '0', videoId: '92e64vZwfvE',
                 events: { 'onReady': onPlayerReady }
             });
         }
-
-        function onPlayerReady(event) { }
-
+        function onPlayerReady(event) {}
         function toggleMusic() {
             const icon = document.getElementById('music-icon');
             if (!isPlaying) {
                 player.playVideo();
-                icon.classList.remove('fa-play');
-                icon.classList.add('fa-pause');
+                icon.classList.replace('fa-play', 'fa-pause');
                 isPlaying = true;
             } else {
                 player.pauseVideo();
-                icon.classList.remove('fa-pause');
-                icon.classList.add('fa-play');
+                icon.classList.replace('fa-pause', 'fa-play');
                 isPlaying = false;
             }
         }
-
-        /* --- LÓGICA DO EFEITO MATRIX --- */
-        const canvas = document.getElementById('matrix-ki-canvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const chars = "Z⚡🔥✨🐉"; 
-        const fontSize = 16;
-        const columns = canvas.width / fontSize;
-        const drops = Array(Math.floor(columns)).fill(1);
-
-        function drawMatrix() {
-            ctx.fillStyle = "rgba(13, 5, 0, 0.1)"; 
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = "#ffcc00"; 
-            ctx.font = fontSize + "px monospace";
-            for (let i = 0; i < drops.length; i++) {
-                const text = chars.charAt(Math.floor(Math.random() * chars.length));
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-                drops[i]++;
-            }
-        }
-        setInterval(drawMatrix, 35);
     </script>
 </body>
 </html>
