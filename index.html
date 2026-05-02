@@ -3,18 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Linktree Cyber - João Batista</title>
+    <title>Miles Morales: Lost in Space - Linktree</title>
     
     <!-- Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
-        :root {
-            --cyber-blue: #00d2ff;
-            --cyber-dark: #00050a;
-            --accent-glow: rgba(0, 210, 255, 0.5);
-        }
-
         body {
             margin: 0;
             padding: 20px 20px 140px 20px;
@@ -22,31 +16,32 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            background-color: var(--cyber-dark);
+            /* Fundo gradiente espacial */
+            background: radial-gradient(circle at center, #1a0b2e 0%, #050208 100%);
             overflow-x: hidden;
             color: white;
+            min-height: 100vh;
         }
 
-        /* --- NOVO: Fundo de Partículas Onduladas --- */
-        #cyber-canvas {
+        #matrix-ki-canvas {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             z-index: -1;
-            background: radial-gradient(circle at center, #001a2e 0%, #00050a 100%);
+            filter: drop-shadow(0 0 5px #7a28ff); /* Brilho neon nas letras */
         }
 
-        /* --- Botão de Música --- */
+        /* --- Botão de Play (Estilo Miles) --- */
         #music-control {
             position: fixed;
             top: 20px;
             right: 20px;
             z-index: 1000;
-            background: rgba(0, 210, 255, 0.1);
-            border: 1px solid var(--cyber-blue);
-            color: var(--cyber-blue);
+            background: rgba(122, 40, 255, 0.2);
+            border: 1px solid #7a28ff;
+            color: #ff3131; /* Vermelho Aranha */
             width: 45px;
             height: 45px;
             border-radius: 50%;
@@ -55,13 +50,18 @@
             justify-content: center;
             cursor: pointer;
             backdrop-filter: blur(5px);
-            box-shadow: 0 0 15px var(--accent-glow);
             transition: 0.3s;
+            box-shadow: 0 0 15px rgba(122, 40, 255, 0.4);
+        }
+
+        #music-control:hover {
+            transform: scale(1.1) rotate(15deg);
+            background: rgba(255, 49, 49, 0.3);
         }
 
         #youtube-player { display: none; }
 
-        /* --- Perfil --- */
+        /* Cabeçalho */
         .header-container {
             display: flex;
             flex-direction: column;
@@ -70,6 +70,7 @@
             margin-bottom: 35px;
             margin-top: 40px;
             width: 100%;
+            z-index: 2;
         }
 
         .profile-pic {
@@ -77,22 +78,22 @@
             height: 115px;
             border-radius: 50%;
             overflow: hidden;
-            border: 3px solid var(--cyber-blue);
-            box-shadow: 0 0 30px var(--accent-glow);
+            border: 3px solid #ff3131;
+            box-shadow: 0 0 30px rgba(122, 40, 255, 0.6), inset 0 0 20px rgba(255, 49, 49, 0.4);
         }
 
         .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
 
         h1 {
             font-size: 1.6rem;
-            color: var(--cyber-blue);
-            text-shadow: 0 0 10px var(--accent-glow);
+            color: white;
+            text-shadow: 0 0 10px #7a28ff, 2px 2px 0px #ff3131;
             margin: 0;
             letter-spacing: 1px;
         }
 
-        /* --- Botões de Links --- */
-        .links-container { width: 100%; max-width: 400px; }
+        /* Botões */
+        .links-container { width: 100%; max-width: 400px; z-index: 2; }
 
         .link-button {
             display: flex;
@@ -103,26 +104,23 @@
             padding: 18px;
             margin-bottom: 15px;
             border-radius: 12px;
-            border: 1px solid rgba(0, 210, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             font-weight: 600;
-            transition: 0.4s;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             backdrop-filter: blur(10px);
-            position: relative;
-            overflow: hidden;
         }
 
-        .btn-youtube { background: rgba(255, 0, 0, 0.6); }
-        .btn-instagram { background: linear-gradient(45deg, rgba(240,148,51,0.6), rgba(188,24,136,0.6)); }
-        .btn-whatsapp { background: rgba(37, 211, 102, 0.6); }
+        .btn-youtube { background: rgba(255, 0, 0, 0.7); }
+        .btn-instagram { background: linear-gradient(45deg, rgba(240, 148, 51, 0.7), rgba(188, 24, 136, 0.7)); }
+        .btn-whatsapp { background: rgba(37, 211, 102, 0.7); }
 
         .link-button:hover {
-            transform: translateY(-3px);
-            background: var(--cyber-blue) !important;
-            color: #000;
-            box-shadow: 0 0 20px var(--cyber-blue);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(122, 40, 255, 0.3);
+            border-color: #ff3131;
         }
 
-        /* --- Anúncio Flutuante Moderno --- */
+        /* Anúncio Flutuante Moderno */
         .footer-ads {
             position: fixed;
             bottom: 25px;
@@ -130,45 +128,47 @@
             transform: translateX(-50%);
             width: 90%;
             max-width: 400px;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(0, 210, 255, 0.3);
+            background: rgba(122, 40, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(122, 40, 255, 0.3);
             padding: 8px;
-            border-radius: 20px;
+            border-radius: 25px;
             z-index: 100;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
             animation: float 4s ease-in-out infinite;
         }
 
         @keyframes float {
             0%, 100% { transform: translate(-50%, 0px); }
-            50% { transform: translate(-50%, -10px); }
+            50% { transform: translate(-50%, -12px); }
         }
 
         .ads-content { 
             display: flex; 
             align-items: center; 
-            justify-content: space-between;
-            background: linear-gradient(90deg, #fff159, #ffdb00);
+            background: linear-gradient(135deg, #fff159 0%, #ffdb00 100%);
             padding: 12px 18px;
-            border-radius: 16px;
+            border-radius: 20px;
+            color: #333; 
             text-decoration: none;
-            color: #111;
+            width: 100%;
+            box-sizing: border-box;
+            justify-content: space-between;
         }
 
         .ads-btn {
-            background: #0056b3;
-            color: white;
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 0.7rem;
-            font-weight: bold;
+            background: #000; 
+            color: #fff159; 
+            padding: 6px 15px; 
+            border-radius: 50px; 
+            font-size: 0.75rem; 
+            font-weight: 900;
         }
     </style>
 </head>
 <body>
 
-    <!-- Fundo de Partículas Digital -->
-    <canvas id="cyber-canvas"></canvas>
+    <canvas id="matrix-ki-canvas"></canvas>
 
     <div id="music-control" onclick="toggleMusic()">
         <i id="music-icon" class="fas fa-play"></i>
@@ -180,7 +180,7 @@
         <div class="profile-pic">
             <img src="https://i.im.ge/QMTb2KC/Screenshot_20260427_223513_ChatGPT.png" alt="João Batista">
         </div>
-        <h1>JOÃO BATISTA</h1>
+        <h1>@João Batista</h1>
     </div>
 
     <div class="links-container">
@@ -198,91 +198,15 @@
     <div class="footer-ads">
         <a href="https://meli.la/1zTmyGZ" class="ads-content" target="_blank">
             <div style="display: flex; align-items: center;">
-                <i class="fas fa-bolt" style="margin-right: 8px; color: #0056b3;"></i>
-                <span style="font-weight: 800; font-size: 0.85rem;">OFERTAS TECH</span>
+                <i class="fas fa-bolt" style="margin-right: 10px; color: #000;"></i>
+                <span style="font-weight: 800; font-size: 0.85rem;">OFERTAS ARANHA!</span>
             </div>
-            <div class="ads-btn">ABRIR</div>
+            <div class="ads-btn">VER AGORA</div>
         </a>
     </div>
 
     <script>
-        /* --- ANIMAÇÃO DE PARTÍCULAS ONDULADAS --- */
-        const canvas = document.getElementById('cyber-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function initCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 0.5;
-                this.speedX = Math.random() * 1 - 0.5;
-                this.speedY = Math.random() * 1 - 0.5;
-                this.baseX = this.x;
-                this.baseY = this.y;
-                this.density = (Math.random() * 30) + 1;
-            }
-            draw() {
-                ctx.fillStyle = 'rgba(0, 210, 255, 0.7)';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.closePath();
-                ctx.fill();
-            }
-            update() {
-                // Movimento ondulado abstrato
-                let time = Date.now() * 0.001;
-                this.x += this.speedX + Math.sin(time + this.density) * 0.5;
-                this.y += this.speedY + Math.cos(time + this.density) * 0.5;
-
-                if (this.x > canvas.width) this.x = 0;
-                if (this.x < 0) this.x = canvas.width;
-                if (this.y > canvas.height) this.y = 0;
-                if (this.y < 0) this.y = canvas.height;
-            }
-        }
-
-        function createParticles() {
-            particles = [];
-            const numberOfParticles = (canvas.width * canvas.height) / 8000;
-            for (let i = 0; i < numberOfParticles; i++) {
-                particles.push(new Particle());
-            }
-        }
-
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-                // Conectar partículas próximas com linhas sutis
-                for (let j = i; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-                    if (distance < 100) {
-                        ctx.strokeStyle = `rgba(0, 210, 255, ${1 - distance/100})`;
-                        ctx.lineWidth = 0.2;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                        ctx.closePath();
-                    }
-                }
-            }
-            requestAnimationFrame(animate);
-        }
-
-        window.addEventListener('resize', () => { initCanvas(); createParticles(); });
-        initCanvas(); createParticles(); animate();
-
-        /* --- LÓGICA DA MÚSICA (YOUTUBE API) --- */
+        /* MÚSICA */
         var player;
         var isPlaying = false;
         var tag = document.createElement('script');
@@ -309,6 +233,41 @@
                 isPlaying = false;
             }
         }
+
+        /* MATRIX SPIDER-VERSE (Roxo e Azul) */
+        const canvas = document.getElementById('matrix-ki-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const chars = "MILES MORALES 🕷️ 🕸️ ⚡ 01"; 
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(5, 2, 8, 0.15)"; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                
+                // Alterna entre roxo Miles e azul espacial
+                ctx.fillStyle = Math.random() > 0.5 ? "#7a28ff" : "#31ffff"; 
+                ctx.font = fontSize + "px monospace";
+                
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 35);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
     </script>
 </body>
 </html>
